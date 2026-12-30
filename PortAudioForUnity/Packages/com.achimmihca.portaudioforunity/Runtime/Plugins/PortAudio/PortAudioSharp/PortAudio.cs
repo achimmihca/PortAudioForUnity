@@ -105,7 +105,12 @@
 		public struct PaHostErrorInfo {
 			
 			public PaHostApiTypeId 	hostApiType;
+#if UNITY_EDITOR_WIN || (!UNITY_EDITOR && (UNITY_STANDALONE_WIN || UNITY_WSA))
 			public int errorCode;
+#else
+			// "long" in C: 8 bytes on 64-bit Linux and macOS, but 4 bytes on Windows
+			public long errorCode;
+#endif
 			[MarshalAs (UnmanagedType.LPStr)]
 			public string errorText;
 			
