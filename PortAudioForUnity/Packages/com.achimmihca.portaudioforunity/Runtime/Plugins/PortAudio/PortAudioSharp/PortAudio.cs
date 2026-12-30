@@ -109,7 +109,7 @@
 			public int errorCode;
 #else
 			// "long" in C: 8 bytes on 64-bit Linux and macOS, but 4 bytes on Windows
-			public IntPtr errorCode;
+			public long errorCode;
 #endif
 			[MarshalAs (UnmanagedType.LPStr)]
 			public string errorText;
